@@ -4,16 +4,37 @@ ENTRY(start)
 SECTIONS
 {
     . = 0x100000;
-    
-    .text : {
-        *(.text)
+
+    .multiboot ALIGN(4) :
+    {
+        KEEP(*(.multiboot))
     }
-    
-    .data : {
-        *(.data)
+
+    .text ALIGN(4K) :
+    {
+        *(.text*)
     }
-    
-    .bss : {
-        *(.bss)
+
+    .rodata ALIGN(4K) :
+    {
+        *(.rodata*)
+    }
+
+    .data ALIGN(4K) :
+    {
+        *(.data*)
+    }
+
+    .bss ALIGN(4K) :
+    {
+        *(COMMON)
+        *(.bss*)
+    }
+
+    /DISCARD/ :
+    {
+        *(.comment)
+        *(.eh_frame*)
+        *(.note*)
     }
 }
