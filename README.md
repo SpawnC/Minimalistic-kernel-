@@ -1,10 +1,10 @@
-#Minimalistic Kernel
+# Minimalistic Kernel
 
 A small experimental 32-bit x86 operating system kernel written in C and Assembly.
 
 The project is intended for learning the basics of kernel development, low-level programming, and operating system architecture.
 
-##Features
+## Features
 
 - 32-bit x86 architecture
 - Multiboot v1 compatible boot entry
@@ -14,7 +14,7 @@ The project is intended for learning the basics of kernel development, low-level
 - Freestanding C environment
 - Linker script for kernel memory layout
 
-##Project Structure
+## Project Structure
 
 Minimalistic-kernel/
 ├── drivers/
@@ -30,7 +30,7 @@ Minimalistic-kernel/
 
 Some drivers are experimental and are not currently included in the kernel build.
 
-##Requirements
+## Requirements
 
 To build the kernel, you need:
 
@@ -40,7 +40,7 @@ To build the kernel, you need:
 - GNU Make
 - QEMU (optional, for emulation)
 
-##Building
+## Building
 
 Clone the repository:
 
@@ -56,7 +56,7 @@ The build produces an ELF32 kernel executable:
 
 kernel-001
 
-##Running
+## Running
 
 The kernel is designed to be loaded by a Multiboot v1-compatible bootloader.
 
@@ -64,13 +64,13 @@ You can use GRUB and QEMU to test it in a virtual machine.
 
 Do not run experimental kernel builds on physical hardware.
 
-##Text Output
+## Text Output
 
 The project includes a small custom VGA text output implementation in:
 
 special/kernel_print.h
 
-##Example:
+## Example:
 
 #include "special/kernel_print.h"
 
@@ -85,7 +85,7 @@ void kernel_main(void) {
 
 The implementation writes directly to VGA text memory at "0xB8000".
 
-##Development Status
+## Development Status
 
 This is an experimental hobby operating system project.
 
@@ -101,7 +101,7 @@ Current limitations:
 
 Features and interfaces may change as development continues.
 
-##Disclaimer
+## Disclaimer
 
 This project is provided for educational purposes only.
 
