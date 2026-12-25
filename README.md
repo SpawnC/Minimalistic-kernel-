@@ -16,6 +16,7 @@ The project is intended for learning the basics of kernel development, low-level
 
 ## Project Structure
 
+```text
 Minimalistic-kernel/
 ├── drivers/
 │   ├── keyboard/
@@ -27,6 +28,7 @@ Minimalistic-kernel/
 ├── linker.ld
 ├── makefile
 └── README.md
+```
 
 Some drivers are experimental and are not currently included in the kernel build.
 
@@ -43,14 +45,16 @@ To build the kernel, you need:
 ## Building
 
 Clone the repository:
-
+```Bash
 git clone https://github.com/SpawnC/Minimalistic-kernel-.git
 cd Minimalistic-kernel-
-
+```
 Build the kernel:
 
+```Bash
 make clean
 make
+```
 
 The build produces an ELF32 kernel executable:
 
@@ -71,7 +75,7 @@ The project includes a small custom VGA text output implementation in:
 special/kernel_print.h
 
 ## Example:
-
+```radix
 #include "special/kernel_print.h"
 
 void kernel_main(void) {
@@ -82,6 +86,7 @@ void kernel_main(void) {
         __asm__ volatile ("cli; hlt");
     }
 }
+```
 
 The implementation writes directly to VGA text memory at "0xB8000".
 
