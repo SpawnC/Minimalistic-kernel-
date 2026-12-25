@@ -75,7 +75,7 @@ The project includes a small custom VGA text output implementation in:
 special/kernel_print.h
 
 ## Example:
-```radix
+```c
 #include "special/kernel_print.h"
 
 void kernel_main(void) {
